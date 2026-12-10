@@ -100,7 +100,7 @@ export default function Dashboard() {
 
           {isOwner && month && (
             <div className="kpi-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
-              <Kpi label="Ingresos del mes" value={money(month.income)} sub="Comisiones cobradas" />
+              <Kpi label="Ingresos del mes" value={money(month.income)} sub="Cobrado en entradas y salidas" />
               <Kpi label="Gastos del mes" value={money(month.expenses)} sub={`${month.expenseCount} gasto(s)`} tone="amber" />
               <Kpi label="Utilidad del mes" value={money(month.net)} sub={<Link to="/reportes">Ver reporte completo →</Link>} tone={Number(month.net) >= 0 ? 'green' : 'red'} />
             </div>

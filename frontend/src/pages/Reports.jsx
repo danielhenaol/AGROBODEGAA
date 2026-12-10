@@ -72,8 +72,8 @@ export default function Reports() {
       ['Reporte económico', `${data.from} a ${data.to}`],
       [],
       ['Concepto', 'Valor'],
-      ['Comisión de entradas', data.entries.commission],
-      ['Comisión de salidas', data.exits.commission],
+      ['Ingresos por entradas', data.entries.value],
+      ['Ingresos por salidas', data.exits.value],
       ['Ingresos totales', data.income],
       ['Gastos totales', data.expenses],
       ['Utilidad', data.net],
@@ -91,7 +91,7 @@ export default function Reports() {
       <div className="page-header">
         <div className="page-header-left">
           <h1>Reportes económicos</h1>
-          <p>Ingresos por comisiones, gastos y utilidad de la bodega</p>
+          <p>Lo que cobra la bodega en entradas y salidas, los gastos y la utilidad</p>
         </div>
         <div className="no-print" style={{ display: 'flex', gap: 8 }}>
           <button className="btn btn-secondary" onClick={exportCsv} disabled={!data}>Descargar CSV</button>
@@ -117,8 +117,8 @@ export default function Reports() {
         <>
           <p className="muted" style={{ marginBottom: 12 }}>Periodo: {fmtDate(data.from)} a {fmtDate(data.to)}</p>
           <div className="kpi-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
-            <div className="kpi kpi-green"><div className="kpi-label">Ingresos (comisiones)</div><div className="kpi-value">{money(data.income)}</div>
-              <div className="kpi-sub">Entradas {money(data.entries.commission)} · Salidas {money(data.exits.commission)}</div></div>
+            <div className="kpi kpi-green"><div className="kpi-label">Ingresos</div><div className="kpi-value">{money(data.income)}</div>
+              <div className="kpi-sub">Entradas {money(data.entries.value)} · Salidas {money(data.exits.value)}</div></div>
             <div className="kpi kpi-amber"><div className="kpi-label">Gastos</div><div className="kpi-value">{money(data.expenses)}</div>
               <div className="kpi-sub">{data.expenseCount} gasto(s)</div></div>
             <div className={`kpi ${Number(data.net) >= 0 ? 'kpi-green' : 'kpi-red'}`}><div className="kpi-label">Utilidad</div><div className="kpi-value">{money(data.net)}</div>
@@ -127,9 +127,9 @@ export default function Reports() {
 
           <div className="kpi-grid" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
             <div className="kpi kpi-blue"><div className="kpi-label">Entradas</div><div className="kpi-value">{data.entries.bultos} bultos</div>
-              <div className="kpi-sub">{data.entries.receipts} registro(s) · mercancía recibida {money(data.entries.value)}</div></div>
+              <div className="kpi-sub">{data.entries.receipts} registro(s) · cobrado {money(data.entries.value)}</div></div>
             <div className="kpi kpi-earth"><div className="kpi-label">Salidas</div><div className="kpi-value">{data.exits.bultos} bultos</div>
-              <div className="kpi-sub">{data.exits.receipts} registro(s) · ventas {money(data.exits.value)}</div></div>
+              <div className="kpi-sub">{data.exits.receipts} registro(s) · cobrado {money(data.exits.value)}</div></div>
           </div>
 
           <div className="card" style={{ marginBottom: 16 }}>
@@ -150,9 +150,9 @@ export default function Reports() {
           </div>
 
           <div className="two-col">
-            <Rank title="Productos más vendidos" items={data.topProducts} />
-            <Rank title="Mejores cosecheros (mercancía entregada)" items={data.topFarmers} />
-            <Rank title="Mejores negociantes (compras)" items={data.topTraders} />
+            <Rank title="Productos que más ingresan" items={data.topProducts} />
+            <Rank title="Cosecheros con más cobro (entradas)" items={data.topFarmers} />
+            <Rank title="Negociantes con más cobro (salidas)" items={data.topTraders} />
             <div className="card">
               <div className="card-header"><div className="card-title">Gastos por categoría</div></div>
               <div className="table-container">
