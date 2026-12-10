@@ -25,7 +25,7 @@ public record ReportSummaryResponse(
         List<CategoryAmount> expensesByCategory) {
 
     /** Totales de entradas o de salidas: registros, bultos, valor movido y comision cobrada. */
-    public record Totals(long receipts, long bultos, BigDecimal value, BigDecimal commission) {
+    public record Totals(long receipts, long bultos, BigDecimal value) {
     }
 
     public record DayFinance(LocalDate date, BigDecimal income, BigDecimal expenses, BigDecimal net) {

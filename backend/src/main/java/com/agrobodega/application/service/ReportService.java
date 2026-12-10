@@ -1,15 +1,11 @@
 package com.agrobodega.application.service;
 
 import com.agrobodega.application.dto.response.ReportSummaryResponse;
-import com.agrobodega.domain.entity.EntryCharge;
 import com.agrobodega.domain.entity.EntryMovement;
 import com.agrobodega.domain.entity.Expense;
-import com.agrobodega.domain.entity.ExitCharge;
 import com.agrobodega.domain.entity.ExitMovement;
 import com.agrobodega.infrastructure.exception.BusinessException;
-import com.agrobodega.infrastructure.repository.EntryChargeRepository;
 import com.agrobodega.infrastructure.repository.EntryMovementRepository;
-import com.agrobodega.infrastructure.repository.ExitChargeRepository;
 import com.agrobodega.infrastructure.repository.ExitMovementRepository;
 import com.agrobodega.infrastructure.repository.ExpenseRepository;
 import org.springframework.stereotype.Service;
@@ -31,7 +27,8 @@ import java.util.UUID;
 
 /**
  * Reporte economico del propietario.
- * Ingreso = comisiones cobradas en entradas y salidas. Utilidad = ingreso - gastos.
+ * Ingreso = lo que cobra la bodega en cada entrada y salida (precio por bulto x bultos).
+ * Utilidad = ingreso - gastos.
  */
 @Service
 public class ReportService {
@@ -41,23 +38,17 @@ public class ReportService {
 
     private final EntryMovementRepository entryMovementRepository;
     private final ExitMovementRepository exitMovementRepository;
-    private final EntryChargeRepository entryChargeRepository;
-    private final ExitChargeRepository exitChargeRepository;
     private final ExpenseRepository expenseRepository;
     private final ExpenseService expenseService;
     private final TimeService timeService;
 
     public ReportService(EntryMovementRepository entryMovementRepository,
                          ExitMovementRepository exitMovementRepository,
-                         EntryChargeRepository entryChargeRepository,
-                         ExitChargeRepository exitChargeRepository,
                          ExpenseRepository expenseRepository,
                          ExpenseService expenseService,
                          TimeService timeService) {
         this.entryMovementRepository = entryMovementRepository;
         this.exitMovementRepository = exitMovementRepository;
-        this.entryChargeRepository = entryChargeRepository;
-        this.exitChargeRepository = exitChargeRepository;
         this.expenseRepository = expenseRepository;
         this.expenseService = expenseService;
         this.timeService = timeService;
@@ -78,16 +69,6 @@ public class ReportService {
             throw new BusinessException("INVALID_DATE_RANGE");
         }
 
-        // Comisiones cobradas, por movimiento
-        Map<UUID, BigDecimal> entryCommissions = new HashMap<>();
-        for (EntryCharge charge : entryChargeRepository.findAll()) {
-            entryCommissions.merge(charge.getEntryMovement().getId(), charge.getAmount(), BigDecimal::add);
-        }
-        Map<UUID, BigDecimal> exitCommissions = new HashMap<>();
-        for (ExitCharge charge : exitChargeRepository.findAll()) {
-            exitCommissions.merge(charge.getExitMovement().getId(), charge.getAmount(), BigDecimal::add);
-        }
-
         Map<LocalDate, BigDecimal> incomeByDay = new HashMap<>();
         Map<LocalDate, BigDecimal> expensesByDay = new HashMap<>();
 
@@ -95,7 +76,6 @@ public class ReportService {
         Set<UUID> entryReceipts = new HashSet<>();
         long entryBultos = 0;
         BigDecimal entryValue = BigDecimal.ZERO;
-        BigDecimal entryCommission = BigDecimal.ZERO;
         Map<String, Acc> farmers = new LinkedHashMap<>();
         for (EntryMovement m : entryMovementRepository.findAll()) {
             if (!inRange(m.getEntryDate(), from, to)) {
@@ -104,9 +84,7 @@ public class ReportService {
             entryReceipts.add(m.getEntryGroupId() != null ? m.getEntryGroupId() : m.getId());
             entryBultos += m.getQuantity().longValue();
             entryValue = entryValue.add(m.getTotalPrice());
-            BigDecimal commission = entryCommissions.getOrDefault(m.getId(), BigDecimal.ZERO);
-            entryCommission = entryCommission.add(commission);
-            incomeByDay.merge(m.getEntryDate(), commission, BigDecimal::add);
+            incomeByDay.merge(m.getEntryDate(), m.getTotalPrice(), BigDecimal::add);
 
             String farmer = m.getFarmer().getName() + " " + m.getFarmer().getLastName();
             Acc acc = farmers.computeIfAbsent(farmer, k -> new Acc());
@@ -118,7 +96,6 @@ public class ReportService {
         Set<UUID> exitReceipts = new HashSet<>();
         long exitBultos = 0;
         BigDecimal exitValue = BigDecimal.ZERO;
-        BigDecimal exitCommission = BigDecimal.ZERO;
         Map<String, Acc> products = new LinkedHashMap<>();
         Map<String, Acc> traders = new LinkedHashMap<>();
         for (ExitMovement m : exitMovementRepository.findAll()) {
@@ -128,9 +105,7 @@ public class ReportService {
             exitReceipts.add(m.getExitGroupId() != null ? m.getExitGroupId() : m.getId());
             exitBultos += m.getQuantity().longValue();
             exitValue = exitValue.add(m.getTotalPrice());
-            BigDecimal commission = exitCommissions.getOrDefault(m.getId(), BigDecimal.ZERO);
-            exitCommission = exitCommission.add(commission);
-            incomeByDay.merge(m.getExitDate(), commission, BigDecimal::add);
+            incomeByDay.merge(m.getExitDate(), m.getTotalPrice(), BigDecimal::add);
 
             String product = m.getLot().getProductBase().getName();
             Acc productAcc = products.computeIfAbsent(product, k -> new Acc());
@@ -171,13 +146,13 @@ public class ReportService {
                     money(dayIncome.subtract(dayExpenses))));
         }
 
-        BigDecimal income = entryCommission.add(exitCommission);
+        BigDecimal income = entryValue.add(exitValue);
 
         return new ReportSummaryResponse(
                 from,
                 to,
-                new ReportSummaryResponse.Totals(entryReceipts.size(), entryBultos, money(entryValue), money(entryCommission)),
-                new ReportSummaryResponse.Totals(exitReceipts.size(), exitBultos, money(exitValue), money(exitCommission)),
+                new ReportSummaryResponse.Totals(entryReceipts.size(), entryBultos, money(entryValue)),
+                new ReportSummaryResponse.Totals(exitReceipts.size(), exitBultos, money(exitValue)),
                 money(income),
                 money(expensesTotal),
                 money(income.subtract(expensesTotal)),
