@@ -16,7 +16,6 @@ public class ExitReceiptResponseDTO {
     private List<Item> items;
     private BigDecimal totalQuantity;
     private BigDecimal totalPrice;
-    private BigDecimal totalCommission;
 
     public static class Item {
         private UUID movementId;
@@ -28,7 +27,6 @@ public class ExitReceiptResponseDTO {
         private BigDecimal quantity;
         private BigDecimal pricePerUnit;
         private BigDecimal totalPrice;
-        private BigDecimal commissionAmount;
 
         public UUID getMovementId() { return movementId; }
         public void setMovementId(UUID movementId) { this.movementId = movementId; }
@@ -48,8 +46,6 @@ public class ExitReceiptResponseDTO {
         public void setPricePerUnit(BigDecimal pricePerUnit) { this.pricePerUnit = pricePerUnit; }
         public BigDecimal getTotalPrice() { return totalPrice; }
         public void setTotalPrice(BigDecimal totalPrice) { this.totalPrice = totalPrice; }
-        public BigDecimal getCommissionAmount() { return commissionAmount; }
-        public void setCommissionAmount(BigDecimal commissionAmount) { this.commissionAmount = commissionAmount; }
     }
 
     public UUID getId() { return id; }
@@ -66,6 +62,4 @@ public class ExitReceiptResponseDTO {
     public void setTotalQuantity(BigDecimal totalQuantity) { this.totalQuantity = totalQuantity; }
     public BigDecimal getTotalPrice() { return totalPrice; }
     public void setTotalPrice(BigDecimal totalPrice) { this.totalPrice = totalPrice; }
-    public BigDecimal getTotalCommission() { return totalCommission; }
-    public void setTotalCommission(BigDecimal totalCommission) { this.totalCommission = totalCommission; }
 }
