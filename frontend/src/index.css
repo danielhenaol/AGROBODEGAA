@@ -823,3 +823,82 @@ input:focus, select:focus, textarea:focus {
   .main-layout { margin-left: 0 !important; }
   .page-content { padding: 0 !important; }
 }
+
+/* ===== Inventario ===== */
+.card-link { font-size: 13px; font-weight: 600; color: var(--green-700); text-decoration: none; }
+.search-input { flex: 1; min-width: 220px; }
+.segmented { display: inline-flex; border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm); overflow: hidden; }
+.segmented button { padding: 9px 14px; border: none; background: var(--white); font: inherit; font-size: 13px; cursor: pointer; color: var(--gray-700); }
+.segmented button.active { background: var(--green-600); color: var(--white); }
+.stock-list { display: flex; flex-direction: column; gap: 12px; }
+.stock-head { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px 10px; background: none; border: none; font: inherit; cursor: pointer; text-align: left; }
+.stock-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stock-total { white-space: nowrap; font-size: 15px; }
+.chev { color: var(--gray-400); margin-left: 6px; }
+.stock-detail { border-top: 1px solid var(--gray-100); padding: 8px 20px 14px; }
+.class-block { padding: 10px 0; }
+.class-head { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+.lot-row { display: flex; align-items: center; gap: 10px; padding: 6px 0 6px 12px; font-size: 13px; border-left: 2px solid var(--green-100); }
+.lot-farmer { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ===== Lineas de productos en los formularios ===== */
+.line-grid { display: grid; gap: 8px; margin-bottom: 10px; align-items: end; }
+.line-grid-5 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 80px 100px 32px; }
+.line-grid-4 { grid-template-columns: minmax(0, 1fr) 90px 110px 32px; }
+.line-grid ~ .line-grid .line-label { display: none; }
+
+/* ===== Movil y tablet ===== */
+.menu-btn { display: none; background: none; border: none; color: var(--gray-800); cursor: pointer; padding: 6px; margin-left: -6px; }
+.sidebar-backdrop { display: none; }
+
+@media (max-width: 900px) {
+  .menu-btn { display: inline-flex; }
+  .sidebar { transform: translateX(-100%); transition: transform 0.22s ease; width: min(82vw, 290px); box-shadow: none; }
+  .sidebar.open { transform: translateX(0); box-shadow: 8px 0 30px rgba(0,0,0,0.3); }
+  .sidebar-backdrop { display: block; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 90; }
+  .main-layout { margin-left: 0; }
+  .topbar { padding: 0 16px; }
+  .page-content { padding: 18px 14px; }
+  .hide-mobile { display: none; }
+  .login-page { grid-template-columns: 1fr; }
+  .login-left { display: none; }
+  .login-right { padding: 32px 20px; min-height: 100vh; }
+}
+
+@media (max-width: 640px) {
+  .page-header { flex-direction: column; gap: 12px; margin-bottom: 18px; }
+  .page-header > div:last-child { width: 100%; flex-wrap: wrap; }
+  .page-header .btn { flex: 1; justify-content: center; }
+  .page-header-left h1 { font-size: 22px; }
+  .hero { padding: 20px; flex-direction: column; align-items: flex-start; }
+  .hero .badge { display: none; }
+  .kpi-value { font-size: 21px; }
+  .card-body { padding: 16px; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .toolbar { gap: 8px; }
+  .toolbar-total { margin-left: 0; width: 100%; }
+  .toolbar label { flex: 1; min-width: 140px; }
+  .toolbar input[type="date"] { flex: 1; min-width: 0; }
+  .segmented { width: 100%; }
+  .segmented button { flex: 1; }
+  .form-grid { grid-template-columns: 1fr; }
+
+  /* Modales a pantalla casi completa */
+  .modal-overlay { align-items: flex-end; padding: 0; }
+  .modal { max-width: 100% !important; max-height: 92vh; overflow-y: auto; border-radius: 16px 16px 0 0; }
+  .modal-header { padding: 18px 16px 0; }
+  .modal-body { padding: 16px; }
+  .modal-footer { padding: 12px 16px; }
+
+  /* Cada linea de producto pasa a tarjeta de dos columnas */
+  .line-grid, .line-grid-5, .line-grid-4 { grid-template-columns: 1fr 1fr; padding: 12px; margin-bottom: 12px; background: var(--gray-50); border-radius: var(--radius-sm); }
+  .line-grid > :first-child, .line-grid-5 > :nth-child(2) { grid-column: 1 / -1; }
+  .line-grid-5 > :nth-child(5), .line-grid-4 > :nth-child(4) { grid-column: 1 / -1; justify-self: end; }
+  .line-grid ~ .line-grid .line-label { display: block; }
+
+  /* Tablas: texto algo mas compacto y desplazables */
+  thead th, tbody td { padding: 10px 12px; font-size: 13px; white-space: nowrap; }
+  tbody td:nth-child(4) { white-space: normal; min-width: 180px; }
+  .activity li { gap: 10px; }
+  .activity-side { font-size: 13px; }
+}

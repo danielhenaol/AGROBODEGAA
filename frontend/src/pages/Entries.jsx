@@ -218,27 +218,27 @@ export default function Entries() {
                         <button type="button" className="btn btn-secondary btn-sm" onClick={addLine}>+ Agregar línea</button>
                       </div>
                       {lines.map((line, index) => (
-                          <div key={index} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr) 80px 100px 32px', gap: 8, marginBottom: 10, alignItems: 'end' }}>
+                          <div key={index} className="line-grid line-grid-5">
                             <div className="form-group" style={{ marginBottom: 0 }}>
-                              {index === 0 && <label style={{ fontSize: 11 }}>Producto *</label>}
+                              {<label className="line-label" style={{ fontSize: 11 }}>Producto *</label>}
                               <select value={line.productBaseId} onChange={e => updateLine(index, 'productBaseId', e.target.value)} required>
                                 <option value="">Producto</option>
                                 {products.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
                               </select>
                             </div>
                             <div className="form-group" style={{ marginBottom: 0 }}>
-                              {index === 0 && <label style={{ fontSize: 11 }}>Clasificación *</label>}
+                              {<label className="line-label" style={{ fontSize: 11 }}>Clasificación *</label>}
                               <select value={line.classificationId} onChange={e => updateLine(index, 'classificationId', e.target.value)} required disabled={!line.productBaseId}>
                                 <option value="">Clasificación</option>
                                 {(classMap[line.productBaseId] || []).map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                               </select>
                             </div>
                             <div className="form-group" style={{ marginBottom: 0 }}>
-                              {index === 0 && <label style={{ fontSize: 11 }}>Bultos *</label>}
+                              {<label className="line-label" style={{ fontSize: 11 }}>Bultos *</label>}
                               <input type="number" step="1" min="1" value={line.quantity} onChange={e => updateLine(index, 'quantity', e.target.value)} placeholder="0" required />
                             </div>
                             <div className="form-group" style={{ marginBottom: 0 }}>
-                              {index === 0 && <label style={{ fontSize: 11 }}>Precio/bulto *</label>}
+                              {<label className="line-label" style={{ fontSize: 11 }}>Precio/bulto *</label>}
                               <input type="number" step="0.01" min="0" value={line.pricePerUnit} onChange={e => updateLine(index, 'pricePerUnit', e.target.value)} placeholder="0.00" required />
                             </div>
                             <div style={{ display: 'flex', alignItems: 'flex-end', paddingBottom: 2 }}>

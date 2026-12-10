@@ -198,9 +198,9 @@ export default function Exits() {
                   {lines.map((line, index) => {
                     const lot = lotById(line.lotId)
                     return (
-                      <div key={index} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 90px 110px 32px', gap: 8, marginBottom: 10, alignItems: 'end' }}>
+                      <div key={index} className="line-grid line-grid-4">
                         <div className="form-group" style={{ marginBottom: 0 }}>
-                          {index === 0 && <label style={{ fontSize: 11 }}>Lote *</label>}
+                          {<label className="line-label" style={{ fontSize: 11 }}>Lote *</label>}
                           <select value={line.lotId} onChange={(e) => updateLine(index, 'lotId', e.target.value)} required
                                   style={{ width: '100%', minWidth: 0, textOverflow: 'ellipsis' }}>
                             <option value="">Seleccionar lote</option>
@@ -208,13 +208,13 @@ export default function Exits() {
                           </select>
                         </div>
                         <div className="form-group" style={{ marginBottom: 0 }}>
-                          {index === 0 && <label style={{ fontSize: 11 }}>Bultos *</label>}
+                          {<label className="line-label" style={{ fontSize: 11 }}>Bultos *</label>}
                           <input type="number" step="1" min="1" max={lot ? lot.quantity : undefined}
                                  value={line.quantity} onChange={(e) => updateLine(index, 'quantity', e.target.value)}
                                  placeholder="0" required />
                         </div>
                         <div className="form-group" style={{ marginBottom: 0 }}>
-                          {index === 0 && <label style={{ fontSize: 11 }}>Precio/bulto *</label>}
+                          {<label className="line-label" style={{ fontSize: 11 }}>Precio/bulto *</label>}
                           <input type="number" step="0.01" min="0.01" value={line.pricePerUnit}
                                  onChange={(e) => updateLine(index, 'pricePerUnit', e.target.value)}
                                  placeholder="0.00" required />

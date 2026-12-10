@@ -125,7 +125,7 @@ export default function Dashboard() {
             </div>
 
             <div className="card">
-              <div className="card-header"><div className="card-title">Existencias por producto</div></div>
+              <div className="card-header"><div className="card-title">Existencias por producto</div><Link to="/inventario" className="card-link">Ver inventario →</Link></div>
               <div className="card-body">
                 {data.stockByProduct.length === 0 ? (
                   <p className="muted">Aún no hay productos registrados.</p>

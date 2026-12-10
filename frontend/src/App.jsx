@@ -53,7 +53,8 @@ export default function App() {
           <Route index element={<Dashboard />} />
           <Route path="entradas" element={<Entries />} />
           <Route path="salidas" element={<Exits />} />
-          <Route path="lotes" element={<Lots />} />
+          <Route path="inventario" element={<Lots />} />
+          <Route path="lotes" element={<Navigate to="/inventario" replace />} />
           <Route path="gastos" element={<Expenses />} />
           <Route path="reportes" element={<OwnerOnly><Reports /></OwnerOnly>} />
           <Route path="cosecheros" element={<Farmers />} />

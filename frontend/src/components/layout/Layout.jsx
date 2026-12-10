@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react'
 import { Outlet, NavLink, useLocation } from 'react-router-dom'
 import { useAuth0 } from '@auth0/auth0-react'
 import { useRole } from '../../services/roles'
@@ -25,6 +26,11 @@ const navItems = [
       { to: '/salidas', label: 'Salidas', icon: (
             <svg fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <path d="M12 19V5M5 12l7-7 7 7"/>
+            </svg>
+        )},
+      { to: '/inventario', label: 'Inventario', icon: (
+            <svg fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/>
             </svg>
         )},
       { to: '/gastos', label: 'Gastos', icon: (
@@ -73,6 +79,10 @@ export default function Layout() {
   const { user, logout } = useAuth0()
   const { label: roleLabel, isOwner } = useRole()
   const location = useLocation()
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  // En el celular el menu se cierra solo al cambiar de pagina
+  useEffect(() => { setMenuOpen(false) }, [location.pathname])
 
   const getPageTitle = () => {
     const map = {
@@ -81,7 +91,7 @@ export default function Layout() {
       '/salidas': 'Registro de Salidas',
       '/gastos': 'Gastos de la bodega',
       '/reportes': 'Reportes económicos',
-      '/lotes': 'Lotes',
+      '/inventario': 'Inventario en bodega',
       '/cosecheros': 'Cosecheros',
       '/negociantes': 'Negociantes',
       '/productos': 'Catálogo de Productos',
@@ -91,7 +101,8 @@ export default function Layout() {
 
   return (
       <div>
-        <aside className="sidebar">
+        {menuOpen && <div className="sidebar-backdrop" onClick={() => setMenuOpen(false)} />}
+        <aside className={`sidebar ${menuOpen ? 'open' : ''}`}>
           <div className="sidebar-logo">
             <div className="logo-mark">
               <div className="logo-icon">🌿</div>
@@ -148,13 +159,16 @@ export default function Layout() {
 
         <div className="main-layout">
           <header className="topbar">
+            <button className="menu-btn" onClick={() => setMenuOpen((v) => !v)} aria-label="Abrir menú">
+              <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
             <div className="topbar-title">{getPageTitle()}</div>
             <div className="topbar-badges">
             <span className="badge badge-green">
               <span className="live-dot" />
               Sistema activo
             </span>
-              <span className="badge badge-gray">v1.0.0</span>
+              <span className="badge badge-gray hide-mobile">v1.0.0</span>
             </div>
           </header>
 
