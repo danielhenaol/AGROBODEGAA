@@ -11,6 +11,8 @@ createRoot(document.getElementById('root')).render(
       clientId={import.meta.env.VITE_AUTH0_CLIENT_ID}
       // Guardar la sesion en localStorage y usar refresh tokens evita que el
       // navegador bloquee la renovacion del token (cookies de terceros).
+      // Tras iniciar sesion, vuelve a la pagina donde estaba la persona
+      onRedirectCallback={(appState) => window.history.replaceState({}, '', appState?.returnTo || '/')}
       cacheLocation="localstorage"
       useRefreshTokens
       useRefreshTokensFallback

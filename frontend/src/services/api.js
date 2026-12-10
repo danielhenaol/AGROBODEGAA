@@ -80,6 +80,8 @@ export const errorMessage = (e) => {
   if (e?.response && TRANSITORIO.includes(e.response.status)) {
     return 'El servidor está despertando (plan gratuito). Espera un minuto e intenta de nuevo.'
   }
+  if (e?.response?.status === 401) return 'Tu sesión venció. Recarga la página para iniciar sesión de nuevo.'
+  if (e?.response?.status === 403) return 'No tienes permiso para realizar esta acción.'
   if (e?.response) return `Error ${e.response.status} del servidor`
   if (e?.code === 'ERR_NETWORK' || e?.code === 'ECONNABORTED') return 'No se pudo conectar con el servidor (puede estar despertando, intenta de nuevo en un minuto)'
   return e?.message || 'Error inesperado'
